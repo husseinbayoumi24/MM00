@@ -1,0 +1,1734 @@
+{
+ "tables": {
+  "activation_codes": {
+   "checks": 1,
+   "columns": {
+    "attempts": {
+     "notnull": true,
+     "type": "int"
+    },
+    "code_hash": {
+     "notnull": true,
+     "type": "text"
+    },
+    "created_at": {
+     "notnull": true,
+     "type": "text"
+    },
+    "expires_at": {
+     "notnull": true,
+     "type": "text"
+    },
+    "id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "student_code": {
+     "notnull": true,
+     "type": "text"
+    },
+    "used": {
+     "notnull": true,
+     "type": "int"
+    }
+   },
+   "fks": [
+    [
+     "student_code",
+     "university_roster",
+     "student_code",
+     "CASCADE"
+    ]
+   ],
+   "indexes": [
+    [
+     "student_code",
+     "created_at"
+    ]
+   ],
+   "pk": [
+    "id"
+   ],
+   "unique": []
+  },
+  "alerts": {
+   "checks": 0,
+   "columns": {
+    "alert_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "alert_type": {
+     "notnull": true,
+     "type": "text"
+    },
+    "course_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "lecture_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "priority": {
+     "notnull": true,
+     "type": "text"
+    },
+    "timestamp": {
+     "notnull": true,
+     "type": "text"
+    }
+   },
+   "fks": [
+    [
+     "course_id",
+     "courses",
+     "course_id",
+     "CASCADE"
+    ],
+    [
+     "lecture_id",
+     "lectures",
+     "lecture_id",
+     "CASCADE"
+    ]
+   ],
+   "indexes": [
+    [
+     "course_id"
+    ]
+   ],
+   "pk": [
+    "alert_id"
+   ],
+   "unique": [
+    [
+     "lecture_id",
+     "alert_type"
+    ]
+   ]
+  },
+  "archive_files": {
+   "checks": 2,
+   "columns": {
+    "archive_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "course_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "generated_at": {
+     "notnull": true,
+     "type": "text"
+    },
+    "kind": {
+     "notnull": true,
+     "type": "text"
+    },
+    "rel_path": {
+     "notnull": true,
+     "type": "text"
+    },
+    "row_count": {
+     "notnull": true,
+     "type": "int"
+    }
+   },
+   "fks": [
+    [
+     "course_id",
+     "courses",
+     "course_id",
+     "CASCADE"
+    ]
+   ],
+   "indexes": [],
+   "pk": [
+    "archive_id"
+   ],
+   "unique": [
+    [
+     "course_id",
+     "kind"
+    ]
+   ]
+  },
+  "assignments": {
+   "checks": 1,
+   "columns": {
+    "assignment_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "course_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "created_at": {
+     "notnull": true,
+     "type": "text"
+    },
+    "description": {
+     "notnull": true,
+     "type": "text"
+    },
+    "doctor_id": {
+     "notnull": false,
+     "type": "int"
+    },
+    "due_at": {
+     "notnull": true,
+     "type": "text"
+    },
+    "kind": {
+     "notnull": true,
+     "type": "text"
+    },
+    "link": {
+     "notnull": true,
+     "type": "text"
+    },
+    "title": {
+     "notnull": true,
+     "type": "text"
+    }
+   },
+   "fks": [
+    [
+     "course_id",
+     "courses",
+     "course_id",
+     "CASCADE"
+    ],
+    [
+     "doctor_id",
+     "users",
+     "id",
+     "SET NULL"
+    ]
+   ],
+   "indexes": [
+    [
+     "course_id",
+     "due_at"
+    ]
+   ],
+   "pk": [
+    "assignment_id"
+   ],
+   "unique": []
+  },
+  "attendance": {
+   "checks": 5,
+   "columns": {
+    "accuracy_m": {
+     "notnull": false,
+     "type": "int"
+    },
+    "area_cell": {
+     "notnull": false,
+     "type": "text"
+    },
+    "attendance_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "decided_at": {
+     "notnull": false,
+     "type": "text"
+    },
+    "decided_by_user_id": {
+     "notnull": false,
+     "type": "int"
+    },
+    "distance_m": {
+     "notnull": false,
+     "type": "int"
+    },
+    "lecture_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "method": {
+     "notnull": true,
+     "type": "text"
+    },
+    "note": {
+     "notnull": true,
+     "type": "text"
+    },
+    "status": {
+     "notnull": true,
+     "type": "text"
+    },
+    "student_code": {
+     "notnull": true,
+     "type": "text"
+    },
+    "timestamp": {
+     "notnull": true,
+     "type": "text"
+    }
+   },
+   "fks": [
+    [
+     "decided_by_user_id",
+     "users",
+     "id",
+     "SET NULL"
+    ],
+    [
+     "lecture_id",
+     "lectures",
+     "lecture_id",
+     "CASCADE"
+    ],
+    [
+     "student_code",
+     "university_roster",
+     "student_code",
+     "RESTRICT"
+    ]
+   ],
+   "indexes": [
+    [
+     "lecture_id"
+    ]
+   ],
+   "pk": [
+    "attendance_id"
+   ],
+   "unique": [
+    [
+     "student_code",
+     "lecture_id"
+    ]
+   ]
+  },
+  "attendance_attempts": {
+   "checks": 0,
+   "columns": {
+    "fails": {
+     "notnull": true,
+     "type": "int"
+    },
+    "lecture_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "locked_until": {
+     "notnull": false,
+     "type": "text"
+    },
+    "student_code": {
+     "notnull": true,
+     "type": "text"
+    }
+   },
+   "fks": [
+    [
+     "lecture_id",
+     "lectures",
+     "lecture_id",
+     "CASCADE"
+    ],
+    [
+     "student_code",
+     "university_roster",
+     "student_code",
+     "CASCADE"
+    ]
+   ],
+   "indexes": [],
+   "pk": [
+    "student_code",
+    "lecture_id"
+   ],
+   "unique": []
+  },
+  "attendance_requests": {
+   "checks": 2,
+   "columns": {
+    "created_at": {
+     "notnull": true,
+     "type": "text"
+    },
+    "decided_at": {
+     "notnull": false,
+     "type": "text"
+    },
+    "decided_by_user_id": {
+     "notnull": false,
+     "type": "int"
+    },
+    "decision_note": {
+     "notnull": true,
+     "type": "text"
+    },
+    "lecture_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "reason": {
+     "notnull": true,
+     "type": "text"
+    },
+    "request_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "state": {
+     "notnull": true,
+     "type": "text"
+    },
+    "student_code": {
+     "notnull": true,
+     "type": "text"
+    }
+   },
+   "fks": [
+    [
+     "decided_by_user_id",
+     "users",
+     "id",
+     "SET NULL"
+    ],
+    [
+     "lecture_id",
+     "lectures",
+     "lecture_id",
+     "CASCADE"
+    ],
+    [
+     "student_code",
+     "university_roster",
+     "student_code",
+     "CASCADE"
+    ]
+   ],
+   "indexes": [
+    [
+     "lecture_id",
+     "state"
+    ]
+   ],
+   "pk": [
+    "request_id"
+   ],
+   "unique": [
+    [
+     "student_code",
+     "lecture_id"
+    ]
+   ]
+  },
+  "audit_log": {
+   "checks": 0,
+   "columns": {
+    "action": {
+     "notnull": true,
+     "type": "text"
+    },
+    "actor": {
+     "notnull": true,
+     "type": "text"
+    },
+    "faculty_id": {
+     "notnull": false,
+     "type": "int"
+    },
+    "id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "target": {
+     "notnull": true,
+     "type": "text"
+    },
+    "timestamp": {
+     "notnull": true,
+     "type": "text"
+    }
+   },
+   "fks": [],
+   "indexes": [
+    [
+     "faculty_id",
+     "id"
+    ]
+   ],
+   "pk": [
+    "id"
+   ],
+   "unique": []
+  },
+  "chat_messages": {
+   "checks": 0,
+   "columns": {
+    "course_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "message_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "message_text": {
+     "notnull": true,
+     "type": "text"
+    },
+    "receiver_code": {
+     "notnull": true,
+     "type": "text"
+    },
+    "sender_code": {
+     "notnull": true,
+     "type": "text"
+    },
+    "timestamp": {
+     "notnull": true,
+     "type": "text"
+    }
+   },
+   "fks": [
+    [
+     "course_id",
+     "courses",
+     "course_id",
+     "CASCADE"
+    ]
+   ],
+   "indexes": [
+    [
+     "course_id",
+     "sender_code",
+     "receiver_code"
+    ]
+   ],
+   "pk": [
+    "message_id"
+   ],
+   "unique": []
+  },
+  "complaints": {
+   "checks": 2,
+   "columns": {
+    "complaint_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "content": {
+     "notnull": true,
+     "type": "text"
+    },
+    "faculty_id": {
+     "notnull": false,
+     "type": "int"
+    },
+    "kind": {
+     "notnull": true,
+     "type": "text"
+    },
+    "response": {
+     "notnull": true,
+     "type": "text"
+    },
+    "status": {
+     "notnull": true,
+     "type": "text"
+    },
+    "student_code": {
+     "notnull": false,
+     "type": "text"
+    },
+    "timestamp": {
+     "notnull": true,
+     "type": "text"
+    },
+    "type": {
+     "notnull": true,
+     "type": "text"
+    }
+   },
+   "fks": [
+    [
+     "faculty_id",
+     "faculties",
+     "faculty_id",
+     "RESTRICT"
+    ],
+    [
+     "student_code",
+     "university_roster",
+     "student_code",
+     "SET NULL"
+    ]
+   ],
+   "indexes": [
+    [
+     "faculty_id",
+     "status"
+    ],
+    [
+     "status"
+    ]
+   ],
+   "pk": [
+    "complaint_id"
+   ],
+   "unique": []
+  },
+  "course_enrollments": {
+   "checks": 4,
+   "columns": {
+    "cancel_reason": {
+     "notnull": true,
+     "type": "text"
+    },
+    "cancelled_by_user_id": {
+     "notnull": false,
+     "type": "int"
+    },
+    "course_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "ended_at": {
+     "notnull": false,
+     "type": "text"
+    },
+    "enrolled_by_user_id": {
+     "notnull": false,
+     "type": "int"
+    },
+    "enrollment_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "started_at": {
+     "notnull": true,
+     "type": "text"
+    },
+    "status": {
+     "notnull": true,
+     "type": "text"
+    },
+    "student_code": {
+     "notnull": true,
+     "type": "text"
+    }
+   },
+   "fks": [
+    [
+     "cancelled_by_user_id",
+     "users",
+     "id",
+     "SET NULL"
+    ],
+    [
+     "course_id",
+     "courses",
+     "course_id",
+     "RESTRICT"
+    ],
+    [
+     "enrolled_by_user_id",
+     "users",
+     "id",
+     "SET NULL"
+    ],
+    [
+     "student_code",
+     "university_roster",
+     "student_code",
+     "RESTRICT"
+    ]
+   ],
+   "indexes": [
+    [
+     "course_id",
+     "status"
+    ],
+    [
+     "student_code",
+     "status"
+    ]
+   ],
+   "pk": [
+    "enrollment_id"
+   ],
+   "unique": [
+    [
+     "student_code",
+     "course_id"
+    ]
+   ]
+  },
+  "course_settings": {
+   "checks": 1,
+   "columns": {
+    "chat_open": {
+     "notnull": true,
+     "type": "int"
+    },
+    "course_id": {
+     "notnull": true,
+     "type": "int"
+    }
+   },
+   "fks": [
+    [
+     "course_id",
+     "courses",
+     "course_id",
+     "CASCADE"
+    ]
+   ],
+   "indexes": [],
+   "pk": [
+    "course_id"
+   ],
+   "unique": []
+  },
+  "courses": {
+   "checks": 1,
+   "columns": {
+    "academic_year": {
+     "notnull": true,
+     "type": "text"
+    },
+    "archived_at": {
+     "notnull": false,
+     "type": "text"
+    },
+    "course_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "course_name": {
+     "notnull": true,
+     "type": "text"
+    },
+    "doctor_id": {
+     "notnull": false,
+     "type": "int"
+    },
+    "doctor_name": {
+     "notnull": true,
+     "type": "text"
+    },
+    "faculty_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "planned_lectures": {
+     "notnull": true,
+     "type": "int"
+    },
+    "semester": {
+     "notnull": true,
+     "type": "text"
+    }
+   },
+   "fks": [
+    [
+     "doctor_id",
+     "users",
+     "id",
+     "SET NULL"
+    ],
+    [
+     "faculty_id",
+     "faculties",
+     "faculty_id",
+     "RESTRICT"
+    ]
+   ],
+   "indexes": [
+    [
+     "doctor_id"
+    ],
+    [
+     "faculty_id",
+     "academic_year"
+    ]
+   ],
+   "pk": [
+    "course_id"
+   ],
+   "unique": []
+  },
+  "doctor_pins": {
+   "checks": 1,
+   "columns": {
+    "fails": {
+     "notnull": true,
+     "type": "int"
+    },
+    "locked_until": {
+     "notnull": false,
+     "type": "text"
+    },
+    "pin_hash": {
+     "notnull": true,
+     "type": "text"
+    },
+    "set_at": {
+     "notnull": true,
+     "type": "text"
+    },
+    "user_id": {
+     "notnull": true,
+     "type": "int"
+    }
+   },
+   "fks": [
+    [
+     "user_id",
+     "users",
+     "id",
+     "CASCADE"
+    ]
+   ],
+   "indexes": [],
+   "pk": [
+    "user_id"
+   ],
+   "unique": []
+  },
+  "export_job_attempts": {
+   "checks": 2,
+   "columns": {
+    "attempt_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "attempt_no": {
+     "notnull": true,
+     "type": "int"
+    },
+    "error": {
+     "notnull": true,
+     "type": "text"
+    },
+    "finished_at": {
+     "notnull": false,
+     "type": "text"
+    },
+    "job_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "outcome": {
+     "notnull": true,
+     "type": "text"
+    },
+    "started_at": {
+     "notnull": true,
+     "type": "text"
+    }
+   },
+   "fks": [
+    [
+     "job_id",
+     "export_jobs",
+     "job_id",
+     "CASCADE"
+    ]
+   ],
+   "indexes": [],
+   "pk": [
+    "attempt_id"
+   ],
+   "unique": [
+    [
+     "job_id",
+     "attempt_no"
+    ]
+   ]
+  },
+  "export_jobs": {
+   "checks": 3,
+   "columns": {
+    "attempts": {
+     "notnull": true,
+     "type": "int"
+    },
+    "available_at": {
+     "notnull": true,
+     "type": "text"
+    },
+    "course_id": {
+     "notnull": false,
+     "type": "int"
+    },
+    "created_at": {
+     "notnull": true,
+     "type": "text"
+    },
+    "dedupe_key": {
+     "notnull": true,
+     "type": "text"
+    },
+    "faculty_id": {
+     "notnull": false,
+     "type": "int"
+    },
+    "finished_at": {
+     "notnull": false,
+     "type": "text"
+    },
+    "job_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "job_type": {
+     "notnull": true,
+     "type": "text"
+    },
+    "last_error": {
+     "notnull": true,
+     "type": "text"
+    },
+    "locked_at": {
+     "notnull": false,
+     "type": "text"
+    },
+    "locked_by": {
+     "notnull": true,
+     "type": "text"
+    },
+    "max_attempts": {
+     "notnull": true,
+     "type": "int"
+    },
+    "payload": {
+     "notnull": true,
+     "type": "text"
+    },
+    "status": {
+     "notnull": true,
+     "type": "text"
+    }
+   },
+   "fks": [
+    [
+     "course_id",
+     "courses",
+     "course_id",
+     "CASCADE"
+    ],
+    [
+     "faculty_id",
+     "faculties",
+     "faculty_id",
+     "RESTRICT"
+    ]
+   ],
+   "indexes": [
+    [
+     "status",
+     "available_at",
+     "job_id"
+    ]
+   ],
+   "pk": [
+    "job_id"
+   ],
+   "unique": [
+    [
+     "job_type",
+     "dedupe_key"
+    ]
+   ]
+  },
+  "faculties": {
+   "checks": 6,
+   "columns": {
+    "created_at": {
+     "notnull": true,
+     "type": "text"
+    },
+    "email_domain": {
+     "notnull": true,
+     "type": "text"
+    },
+    "faculty_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "is_active": {
+     "notnull": true,
+     "type": "int"
+    },
+    "latitude": {
+     "notnull": false,
+     "type": "real"
+    },
+    "longitude": {
+     "notnull": false,
+     "type": "real"
+    },
+    "name_ar": {
+     "notnull": true,
+     "type": "text"
+    },
+    "name_en": {
+     "notnull": true,
+     "type": "text"
+    },
+    "notes": {
+     "notnull": true,
+     "type": "text"
+    },
+    "radius_m": {
+     "notnull": true,
+     "type": "int"
+    },
+    "years_count": {
+     "notnull": true,
+     "type": "int"
+    }
+   },
+   "fks": [],
+   "indexes": [],
+   "pk": [
+    "faculty_id"
+   ],
+   "unique": [
+    [
+     "name_ar"
+    ]
+   ]
+  },
+  "halls": {
+   "checks": 6,
+   "columns": {
+    "archived_at": {
+     "notnull": false,
+     "type": "text"
+    },
+    "capacity": {
+     "notnull": true,
+     "type": "int"
+    },
+    "faculty_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "hall_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "kind": {
+     "notnull": true,
+     "type": "text"
+    },
+    "latitude": {
+     "notnull": false,
+     "type": "real"
+    },
+    "longitude": {
+     "notnull": false,
+     "type": "real"
+    },
+    "name": {
+     "notnull": true,
+     "type": "text"
+    },
+    "radius_m": {
+     "notnull": true,
+     "type": "int"
+    }
+   },
+   "fks": [
+    [
+     "faculty_id",
+     "faculties",
+     "faculty_id",
+     "RESTRICT"
+    ]
+   ],
+   "indexes": [
+    [
+     "faculty_id"
+    ]
+   ],
+   "pk": [
+    "hall_id"
+   ],
+   "unique": [
+    [
+     "faculty_id",
+     "name"
+    ]
+   ]
+  },
+  "lectures": {
+   "checks": 8,
+   "columns": {
+    "attendance_closed": {
+     "notnull": true,
+     "type": "int"
+    },
+    "attendance_code": {
+     "notnull": false,
+     "type": "text"
+    },
+    "cancel_reason": {
+     "notnull": true,
+     "type": "text"
+    },
+    "cancelled_at": {
+     "notnull": false,
+     "type": "text"
+    },
+    "cancelled_by_user_id": {
+     "notnull": false,
+     "type": "int"
+    },
+    "code_expires_at": {
+     "notnull": false,
+     "type": "text"
+    },
+    "code_secret": {
+     "notnull": false,
+     "type": "text"
+    },
+    "course_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "date_created": {
+     "notnull": true,
+     "type": "text"
+    },
+    "group_label": {
+     "notnull": true,
+     "type": "text"
+    },
+    "headcount": {
+     "notnull": false,
+     "type": "int"
+    },
+    "kind": {
+     "notnull": true,
+     "type": "text"
+    },
+    "lecture_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "lecture_number": {
+     "notnull": true,
+     "type": "int"
+    },
+    "lifecycle_state": {
+     "notnull": false,
+     "type": "text"
+    },
+    "scheduled_end": {
+     "notnull": false,
+     "type": "text"
+    },
+    "scheduled_start": {
+     "notnull": false,
+     "type": "text"
+    },
+    "topic_covered": {
+     "notnull": true,
+     "type": "text"
+    }
+   },
+   "fks": [
+    [
+     "cancelled_by_user_id",
+     "users",
+     "id",
+     "SET NULL"
+    ],
+    [
+     "course_id",
+     "courses",
+     "course_id",
+     "CASCADE"
+    ]
+   ],
+   "indexes": [
+    [
+     "course_id",
+     "attendance_closed",
+     "kind"
+    ],
+    [
+     "lifecycle_state",
+     "scheduled_start"
+    ]
+   ],
+   "pk": [
+    "lecture_id"
+   ],
+   "unique": [
+    [
+     "course_id",
+     "kind",
+     "group_label",
+     "lecture_number"
+    ]
+   ]
+  },
+  "login_attempts": {
+   "checks": 0,
+   "columns": {
+    "fails": {
+     "notnull": true,
+     "type": "int"
+    },
+    "key": {
+     "notnull": true,
+     "type": "text"
+    },
+    "locked_until": {
+     "notnull": false,
+     "type": "text"
+    },
+    "locks": {
+     "notnull": true,
+     "type": "int"
+    },
+    "updated_at": {
+     "notnull": true,
+     "type": "text"
+    }
+   },
+   "fks": [],
+   "indexes": [],
+   "pk": [
+    "key"
+   ],
+   "unique": []
+  },
+  "notifications": {
+   "checks": 1,
+   "columns": {
+    "created_at": {
+     "notnull": true,
+     "type": "text"
+    },
+    "dedupe_key": {
+     "notnull": true,
+     "type": "text"
+    },
+    "event_ref": {
+     "notnull": true,
+     "type": "text"
+    },
+    "event_type": {
+     "notnull": true,
+     "type": "text"
+    },
+    "notification_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "payload": {
+     "notnull": true,
+     "type": "text"
+    },
+    "read_at": {
+     "notnull": false,
+     "type": "text"
+    },
+    "student_code": {
+     "notnull": true,
+     "type": "text"
+    }
+   },
+   "fks": [
+    [
+     "student_code",
+     "university_roster",
+     "student_code",
+     "CASCADE"
+    ]
+   ],
+   "indexes": [
+    [
+     "student_code",
+     "read_at",
+     "notification_id"
+    ]
+   ],
+   "pk": [
+    "notification_id"
+   ],
+   "unique": [
+    [
+     "student_code",
+     "dedupe_key"
+    ]
+   ]
+  },
+  "password_resets": {
+   "checks": 1,
+   "columns": {
+    "attempts": {
+     "notnull": true,
+     "type": "int"
+    },
+    "code_hash": {
+     "notnull": true,
+     "type": "text"
+    },
+    "created_at": {
+     "notnull": true,
+     "type": "text"
+    },
+    "expires_at": {
+     "notnull": true,
+     "type": "text"
+    },
+    "id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "used": {
+     "notnull": true,
+     "type": "int"
+    },
+    "user_id": {
+     "notnull": true,
+     "type": "int"
+    }
+   },
+   "fks": [
+    [
+     "user_id",
+     "users",
+     "id",
+     "CASCADE"
+    ]
+   ],
+   "indexes": [
+    [
+     "user_id",
+     "created_at"
+    ]
+   ],
+   "pk": [
+    "id"
+   ],
+   "unique": []
+  },
+  "private_planner": {
+   "checks": 1,
+   "columns": {
+    "date_created": {
+     "notnull": true,
+     "type": "text"
+    },
+    "is_completed": {
+     "notnull": true,
+     "type": "int"
+    },
+    "student_code": {
+     "notnull": true,
+     "type": "text"
+    },
+    "task_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "task_title": {
+     "notnull": true,
+     "type": "text"
+    }
+   },
+   "fks": [
+    [
+     "student_code",
+     "university_roster",
+     "student_code",
+     "CASCADE"
+    ]
+   ],
+   "indexes": [
+    [
+     "student_code"
+    ]
+   ],
+   "pk": [
+    "task_id"
+   ],
+   "unique": []
+  },
+  "qr_challenges": {
+   "checks": 0,
+   "columns": {
+    "challenge_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "consumed_at": {
+     "notnull": false,
+     "type": "text"
+    },
+    "created_at": {
+     "notnull": true,
+     "type": "text"
+    },
+    "expires_at": {
+     "notnull": true,
+     "type": "text"
+    },
+    "lecture_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "nonce_hash": {
+     "notnull": true,
+     "type": "text"
+    },
+    "student_code": {
+     "notnull": true,
+     "type": "text"
+    }
+   },
+   "fks": [
+    [
+     "lecture_id",
+     "lectures",
+     "lecture_id",
+     "CASCADE"
+    ],
+    [
+     "student_code",
+     "university_roster",
+     "student_code",
+     "CASCADE"
+    ]
+   ],
+   "indexes": [
+    [
+     "student_code",
+     "lecture_id",
+     "consumed_at"
+    ]
+   ],
+   "pk": [
+    "challenge_id"
+   ],
+   "unique": []
+  },
+  "schedule": {
+   "checks": 5,
+   "columns": {
+    "course_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "day_of_week": {
+     "notnull": true,
+     "type": "int"
+    },
+    "end_time": {
+     "notnull": true,
+     "type": "text"
+    },
+    "group_label": {
+     "notnull": true,
+     "type": "text"
+    },
+    "hall_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "session_type": {
+     "notnull": true,
+     "type": "text"
+    },
+    "slot_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "start_time": {
+     "notnull": true,
+     "type": "text"
+    }
+   },
+   "fks": [
+    [
+     "course_id",
+     "courses",
+     "course_id",
+     "CASCADE"
+    ],
+    [
+     "hall_id",
+     "halls",
+     "hall_id",
+     "RESTRICT"
+    ]
+   ],
+   "indexes": [
+    [
+     "course_id"
+    ],
+    [
+     "hall_id",
+     "day_of_week"
+    ]
+   ],
+   "pk": [
+    "slot_id"
+   ],
+   "unique": []
+  },
+  "schema_version": {
+   "checks": 0,
+   "columns": {
+    "applied_at": {
+     "notnull": true,
+     "type": "text"
+    },
+    "description": {
+     "notnull": true,
+     "type": "text"
+    },
+    "version": {
+     "notnull": true,
+     "type": "int"
+    }
+   },
+   "fks": [],
+   "indexes": [],
+   "pk": [
+    "version"
+   ],
+   "unique": []
+  },
+  "settings": {
+   "checks": 0,
+   "columns": {
+    "key": {
+     "notnull": true,
+     "type": "text"
+    },
+    "value": {
+     "notnull": true,
+     "type": "text"
+    }
+   },
+   "fks": [],
+   "indexes": [],
+   "pk": [
+    "key"
+   ],
+   "unique": []
+  },
+  "university_roster": {
+   "checks": 2,
+   "columns": {
+    "academic_year": {
+     "notnull": true,
+     "type": "text"
+    },
+    "department": {
+     "notnull": true,
+     "type": "text"
+    },
+    "faculty_email": {
+     "notnull": true,
+     "type": "text"
+    },
+    "faculty_id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "full_name": {
+     "notnull": true,
+     "type": "text"
+    },
+    "section_no": {
+     "notnull": true,
+     "type": "int"
+    },
+    "student_code": {
+     "notnull": true,
+     "type": "text"
+    },
+    "study_type": {
+     "notnull": true,
+     "type": "text"
+    }
+   },
+   "fks": [
+    [
+     "faculty_id",
+     "faculties",
+     "faculty_id",
+     "RESTRICT"
+    ]
+   ],
+   "indexes": [
+    [
+     "academic_year",
+     "department"
+    ],
+    [
+     "academic_year",
+     "section_no"
+    ],
+    [
+     "faculty_id",
+     "academic_year"
+    ]
+   ],
+   "pk": [
+    "student_code"
+   ],
+   "unique": [
+    [
+     "faculty_email"
+    ]
+   ]
+  },
+  "users": {
+   "checks": 4,
+   "columns": {
+    "created_at": {
+     "notnull": true,
+     "type": "text"
+    },
+    "disabled_at": {
+     "notnull": false,
+     "type": "text"
+    },
+    "email": {
+     "notnull": true,
+     "type": "text"
+    },
+    "faculty_id": {
+     "notnull": false,
+     "type": "int"
+    },
+    "full_name": {
+     "notnull": false,
+     "type": "text"
+    },
+    "id": {
+     "notnull": true,
+     "type": "int"
+    },
+    "must_change_password": {
+     "notnull": true,
+     "type": "int"
+    },
+    "password_hash": {
+     "notnull": true,
+     "type": "text"
+    },
+    "phone": {
+     "notnull": false,
+     "type": "text"
+    },
+    "recovery_email": {
+     "notnull": false,
+     "type": "text"
+    },
+    "role": {
+     "notnull": true,
+     "type": "text"
+    },
+    "session_epoch": {
+     "notnull": true,
+     "type": "int"
+    },
+    "specialization": {
+     "notnull": false,
+     "type": "text"
+    },
+    "staff_code": {
+     "notnull": false,
+     "type": "text"
+    },
+    "student_code": {
+     "notnull": false,
+     "type": "text"
+    },
+    "title": {
+     "notnull": false,
+     "type": "text"
+    }
+   },
+   "fks": [
+    [
+     "faculty_id",
+     "faculties",
+     "faculty_id",
+     "RESTRICT"
+    ],
+    [
+     "student_code",
+     "university_roster",
+     "student_code",
+     "RESTRICT"
+    ]
+   ],
+   "indexes": [
+    [
+     "faculty_id",
+     "role"
+    ]
+   ],
+   "pk": [
+    "id"
+   ],
+   "unique": [
+    [
+     "email"
+    ],
+    [
+     "recovery_email"
+    ],
+    [
+     "staff_code"
+    ],
+    [
+     "student_code"
+    ]
+   ]
+  }
+ },
+ "views": {
+  "v_attendance_matrix": [
+   "student_code",
+   "full_name",
+   "department",
+   "academic_year",
+   "study_type",
+   "faculty_id",
+   "course_id",
+   "course_name",
+   "kind",
+   "group_label",
+   "lecture_id",
+   "lecture_number",
+   "lecture_date",
+   "status"
+  ],
+  "v_lecture_state": [
+   "lecture_id",
+   "course_id",
+   "kind",
+   "group_label",
+   "lecture_number",
+   "scheduled_start",
+   "scheduled_end",
+   "effective_state",
+   "is_legacy"
+  ]
+ }
+}
